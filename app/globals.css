@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap');
+
+@font-face {
+  font-family: "Agustina Regular";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Agustina Regular"), url("/fonts/Agustina.woff") format("woff");
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #F6F1EA;
+  --surface: #FCF9F4;
+  --ink: #302730;
+  --muted: #6A5D68;
+  --lead: #493B46;
+  --lavender: #B8A6DB;
+  --rose: #DA8AA7;
+  --terracotta: #C87A65;
+  --amber: #E3A33B;
+  --nav-bg: rgba(246, 241, 234, 0.92);
+  --shadow: 6px 6px 0px rgba(48, 39, 48, 0.12);
+}
+
+.dark {
+  --bg: #1B1620;
+  --surface: #251E2C;
+  --ink: #F4EDE4;
+  --muted: #B9AAB8;
+  --lead: #D4C5D3;
+  --lavender: #B8A6DB;
+  --rose: #E098B4;
+  --terracotta: #D98C76;
+  --amber: #EAB454;
+  --nav-bg: rgba(27, 22, 32, 0.92);
+  --shadow: 6px 6px 0px rgba(0, 0, 0, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Fira Code', monospace;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.dot-grid {
+  background-image: radial-gradient(var(--lavender) 1.6px, transparent 1.6px);
+  background-size: 14px 14px;
+}
+
+.glass-shadow {
+  box-shadow: var(--shadow);
+}
+
+.font-script {
+  font-family: "Agustina Regular", cursive;
+  font-weight: 700;
+  font-variant-ligatures: none;
+  -webkit-font-variant-ligatures: none;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+
+.font-serif-loader {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* 1. Card Pop + Faint Back Glow + Animated Border Light Stream */
+@keyframes borderStreamSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.glow-card {
+  position: relative;
+  z-index: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.glow-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  z-index: 10;
+}
+
+/* Faint diffused glow emitted from behind the card */
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--card-accent, #B8A6DB),
+    transparent 70%
+  );
+  opacity: 0;
+  filter: blur(18px);
+  z-index: -2;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.glow-card:hover::before {
+  opacity: 0.45;
+}
+
+/* Rotating conic-gradient border stream */
+.glow-card-border {
+  position: relative;
+  padding: 2px;
+  overflow: hidden;
+  background: var(--lead);
+  border-radius: 0px;
+}
+
+.glow-card-border::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 240deg,
+    var(--card-accent, #B8A6DB) 285deg,
+    #ffffff 320deg,
+    var(--card-accent, #B8A6DB) 350deg,
+    transparent 360deg
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  animation: borderStreamSpin 4.5s linear infinite;
+  animation-play-state: paused;
+  z-index: 0;
+}
+
+.glow-card:hover .glow-card-border::after {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+.glow-card-inner {
+  position: relative;
+  z-index: 1;
+  background: var(--surface);
+  height: 100%;
+  width: 100%;
+}
+
+/* 3. Continuous Seamless Horizontal Marquee for Projects */
+@keyframes projectsMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-wrapper {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 5%,
+    black 95%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 5%,
+    black 95%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.75rem;
+  animation: projectsMarquee 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}

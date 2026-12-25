@@ -1,0 +1,1056 @@
+"use client";
+
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  ExternalLink,
+  Upload,
+  Check,
+  LayoutGrid,
+  SlidersHorizontal,
+  Sun,
+  Moon,
+  Sparkles,
+  Code2,
+  Heart,
+  Coffee,
+  Star,
+} from "lucide-react";
+
+const PROJECTS = [
+  {
+    title: "Insyte",
+    stack: "Python • MongoDB • FastAPI • Scikit-Learn",
+    description:
+      "Full-stack e-commerce shopper portal and machine learning product recommendation system featuring synthesized customer profiles, review media galleries, and Excel dataset exports.",
+    github: "https://github.com/aditii-07/insyte",
+    tag: "Full-Stack / ML",
+    accent: "#B8A6DB",
+  },
+  {
+    title: "Galaxy Compass",
+    stack: "Python • Data Analytics • Web",
+    description:
+      "Interactive exploration and navigation tool built to organize complex datasets into clear, actionable insights.",
+    github: "https://github.com/aditii-07",
+    tag: "Analytics",
+    accent: "#E3A33B",
+  },
+  {
+    title: "SignSight",
+    stack: "Python • Computer Vision • ML",
+    description:
+      "Machine learning application focused on visual recognition and accessible real-time interpretation.",
+    github: "https://github.com/aditii-07",
+    tag: "Computer Vision",
+    accent: "#DA8AA7",
+  },
+  {
+    title: "Banking Transaction Tracking System",
+    stack: "SQL • DBMS • Views • Triggers • Cursors",
+    description:
+      "Relational database schema for transaction tracking and fraud detection, complete with ER modeling, DDL/DML queries, views, triggers, and cursors.",
+    github: "https://github.com/aditii-07",
+    tag: "Database",
+    accent: "#C87A65",
+  },
+  {
+    title: "EduEngage AI",
+    stack: "Gen AI • Python • Web",
+    description:
+      "Prototype developed during the Gen AI Workshop-Hackathon at SRM IST to enhance student engagement in virtual learning environments.",
+    github: "https://github.com/aditii-07",
+    tag: "Hackathon",
+    accent: "#B8A6DB",
+  },
+];
+
+const SKILL_COLUMNS = [
+  [
+    {
+      title: "Languages",
+      items: ["Java", "Python", "C/cpp"],
+      accent: "#B8A6DB",
+    },
+    {
+      title: "Databases",
+      items: ["MySQL", "Oracle Database"],
+      accent: "#C87A65",
+    },
+  ],
+  [
+    {
+      title: "Other",
+      items: [
+        "REST APIs",
+        "HTML5",
+        "CSS3",
+        "Power BI",
+        "Microsoft Excel",
+        "Machine Learning",
+        "Data Analysis",
+      ],
+      accent: "#DA8AA7",
+    },
+  ],
+  [
+    {
+      title: "Tools",
+      items: ["VS Code", "Git", "GitHub", "Postman", "Google Colab", "Canva"],
+      accent: "#E3A33B",
+    },
+  ],
+];
+
+const HOBBY_COLUMNS = [
+  [
+    {
+      title: "Hackathons",
+      text: "Brainstorming, collaborating, and building fast under a ticking clock.",
+      accent: "#B8A6DB",
+    },
+    {
+      title: "Volunteering",
+      text: "Contributing to causes that matter and being part of something bigger.",
+      accent: "#DA8AA7",
+    },
+  ],
+  [
+    {
+      title: "Reading",
+      text: "An avid reader who loves getting absorbed in a good book.",
+      accent: "#C87A65",
+    },
+    {
+      title: "Aesthetics",
+      text: "Drawn to creative, well-crafted, and thoughtfully designed things.",
+      accent: "#E3A33B",
+    },
+  ],
+  [
+    {
+      title: "Puzzles",
+      text: "Happy to get lost cracking brain teasers and tricky problems.",
+      accent: "#B8A6DB",
+    },
+    {
+      title: "Badminton",
+      text: "Off-screen, usually on the court and up for a good game.",
+      accent: "#DA8AA7",
+    },
+  ],
+];
+
+const NAV_ITEMS = [
+  { id: "home", label: "home", color: "#B8A6DB" },
+  { id: "about-me", label: "about-me", color: "#DA8AA7" },
+  { id: "projects", label: "projects", color: "#C87A65" },
+  { id: "skills", label: "skills", color: "#E3A33B" },
+  { id: "beyond-the-code", label: "beyond", color: "#B8A6DB" },
+  { id: "contacts", label: "contacts", color: "#C87A65" },
+];
+
+function GlowCard({ accent = "#B8A6DB", className = "", children }) {
+  return (
+    <div
+      className={`glow-card ${className}`}
+      style={{ "--card-accent": accent }}
+    >
+      <div className="glow-card-border glass-shadow h-full">
+        <div className="glow-card-inner flex flex-col">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+function LoadingScreen() {
+  return (
+    <motion.div
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: { duration: 0.6, ease: "easeInOut" } }}
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[var(--bg)] text-[var(--ink)]"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="flex flex-col items-center text-center"
+      >
+        <h1 className="font-serif-loader text-3xl md:text-4xl font-semibold leading-tight tracking-wide text-[var(--lead)] whitespace-nowrap">
+          Aditi Singh
+        </h1>
+
+        <div className="relative w-9 h-9 mt-7">
+          {[0, 1, 2, 3, 4].map((dot) => (
+            <motion.span
+              key={dot}
+              className="absolute inset-0 flex justify-center"
+              animate={{ rotate: 360 }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: dot * 0.12,
+              }}
+            >
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-[var(--lead)]"
+                style={{ opacity: 1 - dot * 0.16 }}
+              />
+            </motion.span>
+          ))}
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function MemphisCluster({ variant = "skills" }) {
+  if (variant === "skills") {
+    return (
+      <svg viewBox="0 0 300 260" className="w-full h-full" fill="none" aria-hidden="true">
+        <pattern id="dots-skills" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.5" fill="var(--lead)" fillOpacity="0.45" />
+        </pattern>
+        <rect x="20" y="18" width="96" height="60" fill="url(#dots-skills)" />
+        <rect x="175" y="155" width="90" height="58" fill="url(#dots-skills)" />
+
+        <motion.g
+          animate={{ rotate: [0, 360] }}
+          transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
+          style={{ transformOrigin: "130px 100px" }}
+        >
+          <circle cx="130" cy="100" r="42" stroke="var(--lead)" strokeWidth="1.2" />
+          <circle cx="130" cy="100" r="32" stroke="var(--lavender)" strokeWidth="1.4" />
+          <circle cx="130" cy="100" r="22" stroke="var(--lead)" strokeWidth="1.2" />
+          <circle cx="130" cy="100" r="12" stroke="var(--rose)" strokeWidth="1.5" />
+        </motion.g>
+
+        <motion.g
+          animate={{ y: [0, -7, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <rect x="205" y="34" width="44" height="44" fill="var(--lavender)" fillOpacity="0.65" transform="rotate(45 227 56)" />
+          <rect x="197" y="28" width="44" height="44" stroke="var(--lead)" strokeWidth="1.8" transform="rotate(45 219 50)" />
+        </motion.g>
+
+        <path
+          d="M24 180 L40 166 L56 180 L72 166 L88 180 L104 166 L120 180"
+          stroke="var(--terracotta)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        <circle cx="72" cy="215" r="26" fill="var(--rose)" fillOpacity="0.6" />
+        <path d="M180 128 A26 26 0 0 1 232 128" stroke="var(--amber)" strokeWidth="3.5" strokeLinecap="round" />
+
+        <polygon points="150,220 168,244 132,244" fill="var(--amber)" fillOpacity="0.7" />
+        <g stroke="var(--lead)" strokeWidth="1.8" strokeLinecap="round">
+          <path d="M250 100 L260 110 M260 100 L250 110" />
+          <path d="M268 100 L278 110 M278 100 L268 110" />
+          <path d="M24 120 L34 130 M34 120 L24 130" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (variant === "hobbies") {
+    return (
+      <svg viewBox="0 0 300 240" className="w-full h-full" fill="none" aria-hidden="true">
+        <pattern id="dots-hobbies" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.5" fill="var(--terracotta)" fillOpacity="0.6" />
+        </pattern>
+        <circle cx="80" cy="110" r="46" fill="url(#dots-hobbies)" />
+
+        <motion.g
+          animate={{ y: [0, 6, 0] }}
+          transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <polygon points="210,36 254,108 166,108" fill="var(--amber)" fillOpacity="0.65" />
+          <polygon points="198,28 242,100 154,100" stroke="var(--lead)" strokeWidth="1.8" />
+        </motion.g>
+
+        <rect x="42" y="148" width="76" height="28" rx="14" fill="var(--lavender)" fillOpacity="0.65" />
+        <rect x="52" y="158" width="76" height="28" rx="14" stroke="var(--lead)" strokeWidth="1.8" />
+
+        <path
+          d="M158 175 Q 176 155, 194 175 T 230 175 T 266 175"
+          stroke="var(--rose)"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+
+        <circle cx="136" cy="52" r="16" fill="var(--terracotta)" fillOpacity="0.55" />
+        <path d="M238 198 L250 210 M250 198 L238 210" stroke="var(--lead)" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="258" cy="138" r="10" stroke="var(--lavender)" strokeWidth="2.5" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 300 260" className="w-full h-full" fill="none" aria-hidden="true">
+      <pattern id="dots-contact" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.5" fill="var(--lead)" fillOpacity="0.45" />
+      </pattern>
+      <rect x="165" y="22" width="102" height="62" fill="url(#dots-contact)" />
+
+      <rect x="42" y="42" width="74" height="74" fill="var(--rose)" fillOpacity="0.55" />
+      <rect x="58" y="58" width="74" height="74" stroke="var(--lead)" strokeWidth="1.8" />
+
+      <motion.g
+        animate={{ rotate: [0, -10, 0, 10, 0] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "205px 155px" }}
+      >
+        <circle cx="205" cy="155" r="46" fill="var(--amber)" fillOpacity="0.55" />
+        <circle cx="192" cy="144" r="46" stroke="var(--lead)" strokeWidth="1.8" />
+      </motion.g>
+
+      <path
+        d="M32 188 L50 172 L68 188 L86 172 L104 188 L122 172"
+        stroke="var(--lavender)"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      <path d="M56 226 A28 28 0 0 1 112 226 Z" fill="var(--terracotta)" fillOpacity="0.65" />
+      <g stroke="var(--lead)" strokeWidth="2" strokeLinecap="round">
+        <path d="M138 220 L148 230 M148 220 L138 230" />
+        <path d="M158 220 L168 230 M168 220 L158 230" />
+      </g>
+    </svg>
+  );
+}
+
+export default function PortfolioPage() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [darkMode, setDarkMode] = useState(true);
+  const [showAllGrid, setShowAllGrid] = useState(false);
+  const [customHeroImage, setCustomHeroImage] = useState(null);
+  const [customAboutImage, setCustomAboutImage] = useState(null);
+  const [copied, setCopied] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+  const fileInputRef = useRef(null);
+
+  const fullTagline =
+    "Somewhere between building applications, exploring databases, experimenting with AI, and opening one too many browser tabs.";
+  const [typedText, setTypedText] = useState("");
+
+  useEffect(() => {
+    const loadTimer = setTimeout(() => setIsLoading(false), 1600);
+    return () => clearTimeout(loadTimer);
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (darkMode) {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+  }, [darkMode]);
+
+  useEffect(() => {
+    if (isLoading) return;
+    let i = 0;
+    const timer = setInterval(() => {
+      if (i <= fullTagline.length) {
+        setTypedText(fullTagline.slice(0, i));
+        i++;
+      } else {
+        clearInterval(timer);
+      }
+    }, 24);
+    return () => clearInterval(timer);
+  }, [isLoading]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -45% 0px" }
+    );
+
+    NAV_ITEMS.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    setCustomHeroImage(url);
+  };
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText("chdaditisingh@gmail.com");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
+  };
+
+  const heroImage = customHeroImage || (darkMode ? "/hero-girl-dark.png" : "/hero-girl-light.png");
+  const aboutImage = customAboutImage || (darkMode ? "/about-laptop-dark.png" : "/about-laptop-light.png");
+
+  // Duplicate projects for seamless infinite marquee wrap-around
+  const marqueeProjects = [...PROJECTS, ...PROJECTS];
+
+  return (
+    <>
+      <AnimatePresence>{isLoading && <LoadingScreen />}</AnimatePresence>
+
+      <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)] font-mono relative transition-colors duration-300">
+        {/* Subtle stained-glass ambient glow blobs */}
+        <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
+          <div
+            className="absolute -top-24 -left-24 w-96 h-96 rounded-full opacity-25 blur-3xl"
+            style={{ background: "var(--lavender)" }}
+          />
+          <div
+            className="absolute top-1/3 -right-24 w-96 h-96 rounded-full opacity-20 blur-3xl"
+            style={{ background: "var(--amber)" }}
+          />
+          <div
+            className="absolute -bottom-24 left-1/3 w-96 h-96 rounded-full opacity-20 blur-3xl"
+            style={{ background: "var(--rose)" }}
+          />
+        </div>
+
+        {/* Left Fixed Social Rail */}
+        <div className="hidden lg:flex flex-col items-center gap-3 fixed left-5 top-0 z-30">
+          <div className="w-[1.5px] h-36 bg-[var(--lead)] opacity-70" />
+          <a
+            href="https://github.com/aditii-07"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[var(--lead)] hover:text-[var(--terracotta)] transition-colors p-1"
+            aria-label="GitHub"
+          >
+            <Github size={18} />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/aditi-singh-6903952a6/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[var(--lead)] hover:text-[var(--lavender)] transition-colors p-1"
+            aria-label="LinkedIn"
+          >
+            <Linkedin size={18} />
+          </a>
+          <button
+            onClick={handleCopyEmail}
+            className="text-[var(--lead)] hover:text-[var(--rose)] transition-colors p-1"
+            aria-label="Copy Email"
+          >
+            <Mail size={18} />
+          </button>
+        </div>
+
+        {/* Fixed Navbar */}
+        <header
+          className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-[var(--lead)]/20 shadow-sm transition-colors duration-300"
+          style={{ backgroundColor: "var(--nav-bg)" }}
+        >
+          <div className="w-full px-6 md:px-10 lg:px-12 py-3 flex items-center justify-between gap-4">
+            <a
+              href="#home"
+              className="flex items-center gap-1 text-[var(--ink)] group shrink-0"
+            >
+              <span className="text-[var(--muted)] text-sm md:text-base font-medium">&lt;</span>
+              <span className="font-script text-2xl md:text-[30px] leading-none px-1.5 text-[var(--ink)] group-hover:text-[var(--lavender)] transition-colors">
+                Aditi Singh
+              </span>
+              <span className="text-[var(--muted)] text-sm md:text-base font-medium">/&gt;</span>
+            </a>
+
+            <div className="flex items-center gap-4 md:gap-6">
+              <nav className="hidden md:flex items-center gap-5 text-xs md:text-sm">
+                {NAV_ITEMS.map(({ id, label, color }) => {
+                  const isActive = activeSection === id;
+                  return (
+                    <a
+                      key={id}
+                      href={`#${id}`}
+                      className={`relative py-1 transition-colors ${
+                        isActive
+                          ? "text-[var(--ink)] font-semibold"
+                          : "text-[var(--muted)] hover:text-[var(--ink)]"
+                      }`}
+                    >
+                      <span style={{ color }} className="font-bold">
+                        #
+                      </span>
+                      {label}
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-underline"
+                          className="absolute left-0 right-0 -bottom-0.5 h-[2px]"
+                          style={{ backgroundColor: color }}
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        />
+                      )}
+                    </a>
+                  );
+                })}
+              </nav>
+
+              {/* Cute Horizontal Light / Dark Mode Toggle */}
+              <button
+                onClick={() => setDarkMode((prev) => !prev)}
+                aria-label="Toggle dark mode"
+                className="relative w-14 h-7 rounded-full border-2 border-[var(--lead)] bg-[var(--surface)] p-0.5 flex items-center transition-colors shrink-0"
+              >
+                <motion.span
+                  layout
+                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                  className={`w-5 h-5 rounded-full flex items-center justify-center shadow-sm ${
+                    darkMode
+                      ? "ml-auto bg-[var(--lavender)] text-[#1B1620]"
+                      : "mr-auto bg-[var(--amber)] text-[#302730]"
+                  }`}
+                >
+                  {darkMode ? <Moon size={11} /> : <Sun size={11} />}
+                </motion.span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        {/* Main Content */}
+        <main className="max-w-[1040px] mx-auto px-6 relative z-10">
+          {/* 1. HERO SECTION */}
+          <section
+            id="home"
+            className="min-h-screen pt-20 pb-12 flex flex-col justify-center scroll-mt-20"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+              <motion.div
+                className="md:col-span-7 space-y-6"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
+                <h1 className="text-3xl md:text-[38px] font-semibold leading-snug text-[var(--ink)]">
+                  Turning <span className="text-[var(--terracotta)]">curiosity</span> into code,
+                  and <span className="text-[var(--lavender)]">ideas</span> into impact.
+                </h1>
+
+                <p className="text-sm md:text-base min-h-[4.5rem] leading-relaxed text-[var(--muted)]">
+                  {typedText}
+                  <span className="inline-block w-2 h-4 bg-[var(--rose)] ml-1 animate-pulse align-middle" />
+                </p>
+
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <a
+                    href="#contacts"
+                    className="inline-block border-2 border-[var(--lead)] bg-[#B8A6DB]/45 text-[var(--ink)] font-medium px-5 py-2.5 text-sm hover:bg-[#B8A6DB]/75 transition-colors glass-shadow"
+                  >
+                    Contact me!!
+                  </a>
+                  <a
+                    href="https://github.com/aditii-07"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 border-2 border-[var(--lead)] bg-[var(--surface)] text-[var(--ink)] px-5 py-2.5 text-sm hover:bg-[#E3A33B]/30 transition-colors"
+                  >
+                    <Github size={16} /> GitHub
+                  </a>
+                </div>
+              </motion.div>
+
+              {/* Hero Visual with cute floating effects */}
+              <motion.div
+                className="md:col-span-5 flex flex-col items-center"
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.7, delay: 0.15 }}
+              >
+                <div className="relative w-full max-w-[380px] aspect-[1280/1229]">
+                  {/* Floating pastel frame & dot grid */}
+                  <motion.div
+                    className="absolute -left-5 top-8 w-20 h-20 border-2 border-[var(--lead)]/60 bg-[#DA8AA7]/25 -z-10"
+                    animate={{ y: [0, -8, 0], rotate: [0, -4, 0] }}
+                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                  <motion.div
+                    className="absolute -right-4 bottom-8 w-20 h-20 dot-grid opacity-80 -z-10"
+                    animate={{ y: [0, 8, 0], x: [0, 3, 0] }}
+                    transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                  />
+
+                  {/* Cute floating sparkles & mini code chip */}
+                  <motion.div
+                    className="absolute -top-5 -left-4 z-20 p-2 rounded-full border-2 border-[var(--lead)] bg-[var(--surface)] text-[var(--amber)] glass-shadow"
+                    animate={{ y: [0, -9, 0], rotate: [0, 14, 0] }}
+                    transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    <Sparkles size={16} />
+                  </motion.div>
+
+                  <motion.div
+                    className="absolute -top-4 right-6 z-20 px-2.5 py-1 border-2 border-[var(--lead)] bg-[var(--lavender)]/90 text-[#1B1620] text-[11px] font-bold flex items-center gap-1 glass-shadow"
+                    animate={{ y: [0, 7, 0], rotate: [2, -2, 2] }}
+                    transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    <Code2 size={12} /> &lt;/&gt;
+                  </motion.div>
+
+                  <motion.div
+                    className="absolute top-1/2 -right-5 z-20 p-1.5 rounded-full border-2 border-[var(--lead)] bg-[var(--surface)] text-[var(--rose)] glass-shadow"
+                    animate={{ y: [0, -10, 0], scale: [1, 1.12, 1] }}
+                    transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+                  >
+                    <Star size={14} className="fill-current" />
+                  </motion.div>
+
+                  <div className="w-full h-full border-2 border-[var(--lead)] bg-[var(--surface)] flex items-center justify-center overflow-hidden relative glass-shadow">
+                    <img
+                      src={heroImage}
+                      alt="Girl coding on laptop with plants"
+                      className="w-full h-full object-cover"
+                    />
+
+                    <button
+                      onClick={() => fileInputRef.current?.click()}
+                      className="absolute bottom-2.5 right-2.5 bg-[#FCF9F4]/95 border border-[#493B46] text-[#302730] text-[11px] px-2.5 py-1 flex items-center gap-1.5 hover:bg-[#E3A33B]/40 transition-all opacity-0 hover:opacity-100 focus:opacity-100"
+                    >
+                      <Upload size={11} />
+                      Swap
+                    </button>
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="hidden"
+                    />
+                  </div>
+                </div>
+
+                <div className="w-full max-w-[380px] border-2 border-t-0 border-[var(--lead)] px-3 py-2 flex items-center gap-2.5 text-sm bg-[var(--surface)]">
+                  <span className="w-3.5 h-3.5 bg-[var(--amber)] border border-[var(--lead)] inline-block shrink-0" />
+                  <span className="text-[var(--lead)]">
+                    Currently working on{" "}
+                    <strong className="text-[var(--ink)] font-semibold">Portfolio</strong>
+                  </span>
+                </div>
+              </motion.div>
+            </div>
+          </section>
+
+          {/* 2. ABOUT ME SECTION */}
+          <section
+            id="about-me"
+            className="py-16 md:py-24 flex flex-col justify-center scroll-mt-20"
+          >
+            <div className="flex items-center gap-4 mb-14 md:mb-16">
+              <h2 className="text-2xl md:text-[32px] font-medium text-[var(--ink)]">
+                <span className="text-[var(--rose)]">#</span>about-me
+              </h2>
+              <div className="h-[2px] bg-[var(--rose)] w-56" />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+              <div className="md:col-span-7 space-y-5 text-sm md:text-[15px] leading-8 text-[var(--lead)]">
+                <p>
+                  I&apos;m Aditi Singh, a Computer Science Engineering student interested in the
+                  intersection of software development, database systems, and artificial intelligence.
+                </p>
+                <p>
+                  I enjoy building applications that combine well-structured backend systems,
+                  efficient data management, and intelligent functionality. From developing full-stack
+                  applications and designing REST APIs to working with recommendation systems and
+                  predictive models, I like exploring how different areas of computing come together
+                  to solve real-world problems.
+                </p>
+                <p>
+                  My interests lie in building scalable, data-driven applications, understanding the
+                  systems behind them, and transforming complex ideas into practical solutions.
+                  I&apos;m continuously strengthening my software engineering foundations while
+                  exploring emerging technologies and their real-world applications.
+                </p>
+              </div>
+
+              {/* About Visual with cute floating effects */}
+              <div className="md:col-span-5 flex items-center justify-center relative">
+                <div className="relative w-full max-w-[340px] aspect-[1265/1280]">
+                  <motion.div
+                    className="dot-grid w-16 h-16 absolute -top-5 -left-5 opacity-80 -z-10"
+                    animate={{ y: [0, -7, 0] }}
+                    transition={{ duration: 4.4, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                  <motion.div
+                    className="w-12 h-12 rounded-full bg-[#B8A6DB]/45 border border-[var(--lead)] absolute -bottom-4 -right-4 -z-10"
+                    animate={{ scale: [1, 1.12, 1], y: [0, 5, 0] }}
+                    transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
+                  />
+
+                  {/* Cute floating coffee & heart & sparkle badges */}
+                  <motion.div
+                    className="absolute -top-4 -right-3 z-20 p-2 rounded-full border-2 border-[var(--lead)] bg-[var(--surface)] text-[var(--terracotta)] glass-shadow"
+                    animate={{ y: [0, -8, 0], rotate: [-8, 8, -8] }}
+                    transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    <Coffee size={15} />
+                  </motion.div>
+
+                  <motion.div
+                    className="absolute bottom-6 -left-5 z-20 p-1.5 rounded-full border-2 border-[var(--lead)] bg-[var(--surface)] text-[var(--rose)] glass-shadow"
+                    animate={{ y: [0, 8, 0], scale: [1, 1.15, 1] }}
+                    transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+                  >
+                    <Heart size={14} className="fill-current" />
+                  </motion.div>
+
+                  <motion.div
+                    className="absolute top-12 -right-5 z-20 text-[var(--amber)]"
+                    animate={{ rotate: [0, 180, 360], scale: [0.9, 1.15, 0.9] }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+                  >
+                    <Sparkles size={16} />
+                  </motion.div>
+
+                  <div className="w-full h-full border-2 border-[var(--lead)] bg-[var(--surface)] overflow-hidden glass-shadow">
+                    <img
+                      src={aboutImage}
+                      alt="Laptop with coffee and croissant"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 3. PROJECTS SECTION — Infinite fluid marquee + All grid toggle */}
+          <section
+            id="projects"
+            className="py-16 md:py-24 flex flex-col justify-center scroll-mt-20"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-10 md:mb-12">
+              <div className="flex items-center gap-4 flex-1 min-w-[220px]">
+                <h2 className="text-2xl md:text-[32px] font-medium text-[var(--ink)]">
+                  <span className="text-[var(--terracotta)]">#</span>projects
+                </h2>
+                <div className="h-[2px] bg-[var(--terracotta)] flex-1 max-w-[300px]" />
+              </div>
+
+              <button
+                onClick={() => setShowAllGrid((prev) => !prev)}
+                className="inline-flex items-center gap-2 text-sm border-2 border-[var(--lead)] bg-[var(--surface)] px-4 py-1.5 text-[var(--ink)] hover:bg-[#DA8AA7]/40 transition-colors"
+              >
+                {showAllGrid ? (
+                  <>
+                    <SlidersHorizontal size={14} /> Marquee
+                  </>
+                ) : (
+                  <>
+                    <LayoutGrid size={14} /> All
+                  </>
+                )}
+              </button>
+            </div>
+
+            {!showAllGrid ? (
+              <div className="marquee-wrapper">
+                <div className="marquee-track">
+                  {marqueeProjects.map((proj, idx) => (
+                    <GlowCard
+                      key={`${proj.title}-${idx}`}
+                      accent={proj.accent}
+                      className="w-[310px] sm:w-[340px] shrink-0"
+                    >
+                      <div
+                        className="h-40 border-b-2 border-[var(--lead)] p-4 flex flex-col justify-between"
+                        style={{ backgroundColor: `${proj.accent}42` }}
+                      >
+                        <span className="text-[11px] uppercase tracking-wider text-[var(--ink)] border border-[var(--lead)] bg-[var(--surface)]/80 px-2 py-0.5 self-start">
+                          {proj.tag}
+                        </span>
+                        <div className="text-xs text-[var(--lead)]/80 border border-dashed border-[var(--lead)]/60 px-2.5 py-2 text-center bg-[var(--surface)]/50">
+                          Image placeholder — add screenshot later
+                        </div>
+                      </div>
+
+                      <div className="px-3 py-2 border-b-2 border-[var(--lead)] text-xs text-[var(--muted)]">
+                        {proj.stack}
+                      </div>
+
+                      <div className="p-4 flex flex-col flex-1 justify-between gap-5">
+                        <div>
+                          <h3 className="text-lg font-semibold text-[var(--ink)] mb-2">
+                            {proj.title}
+                          </h3>
+                          <p className="text-sm leading-relaxed text-[var(--lead)]">
+                            {proj.description}
+                          </p>
+                        </div>
+
+                        <a
+                          href={proj.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 border-2 border-[var(--lead)] bg-[var(--bg)] text-[var(--ink)] text-sm px-4 py-1.5 self-start hover:bg-[#B8A6DB]/45 transition-colors"
+                        >
+                          GitHub <ExternalLink size={14} />
+                        </a>
+                      </div>
+                    </GlowCard>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-6">
+                {PROJECTS.map((proj, idx) => (
+                  <motion.div
+                    key={proj.title}
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, delay: idx * 0.06 }}
+                  >
+                    <GlowCard accent={proj.accent}>
+                      <div className="grid grid-cols-1 md:grid-cols-12">
+                        <div
+                          className="md:col-span-4 min-h-[160px] border-b-2 md:border-b-0 md:border-r-2 border-[var(--lead)] p-4 flex flex-col justify-between"
+                          style={{ backgroundColor: `${proj.accent}42` }}
+                        >
+                          <span className="text-[11px] uppercase tracking-wider text-[var(--ink)] border border-[var(--lead)] bg-[var(--surface)]/80 px-2 py-0.5 self-start">
+                            {proj.tag}
+                          </span>
+                          <div className="text-xs text-[var(--lead)]/80 border border-dashed border-[var(--lead)]/60 px-2.5 py-2 text-center bg-[var(--surface)]/50">
+                            Image placeholder — add screenshot later
+                          </div>
+                        </div>
+
+                        <div className="md:col-span-8 p-5 flex flex-col justify-between gap-4">
+                          <div>
+                            <div className="text-xs text-[var(--muted)] mb-2">{proj.stack}</div>
+                            <h3 className="text-xl font-semibold text-[var(--ink)] mb-2">
+                              {proj.title}
+                            </h3>
+                            <p className="text-sm leading-relaxed text-[var(--lead)]">
+                              {proj.description}
+                            </p>
+                          </div>
+
+                          <a
+                            href={proj.github}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-2 border-2 border-[var(--lead)] bg-[var(--bg)] text-[var(--ink)] text-sm px-4 py-1.5 self-start hover:bg-[#B8A6DB]/45 transition-colors"
+                          >
+                            GitHub <ExternalLink size={14} />
+                          </a>
+                        </div>
+                      </div>
+                    </GlowCard>
+                  </motion.div>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {/* 4. SKILLS SECTION */}
+          <section
+            id="skills"
+            className="py-16 md:py-24 flex flex-col justify-center scroll-mt-20"
+          >
+            <div className="flex items-center gap-4 mb-14 md:mb-16">
+              <h2 className="text-2xl md:text-[32px] font-medium text-[var(--ink)]">
+                <span className="text-[var(--amber)]">#</span>skills
+              </h2>
+              <div className="h-[2px] bg-[var(--amber)] w-56" />
+            </div>
+
+            <div className="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10">
+              <div className="hidden lg:block w-[300px] h-[260px] shrink-0">
+                <MemphisCluster variant="skills" />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full flex-1">
+                {SKILL_COLUMNS.map((col, colIdx) => (
+                  <div key={colIdx} className="flex flex-col gap-4">
+                    {col.map((box, boxIdx) => (
+                      <motion.div
+                        key={box.title}
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{ duration: 0.4, delay: (colIdx + boxIdx) * 0.08 }}
+                      >
+                        <GlowCard accent={box.accent}>
+                          <div
+                            className="px-3 py-2 text-[15px] font-semibold text-[var(--ink)] border-b-2 border-[var(--lead)]"
+                            style={{ backgroundColor: `${box.accent}42` }}
+                          >
+                            {box.title}
+                          </div>
+                          <ul className="px-3 py-3 text-sm leading-relaxed text-[var(--lead)] space-y-1">
+                            {box.items.map((item) => (
+                              <li key={item}>• {item}</li>
+                            ))}
+                          </ul>
+                        </GlowCard>
+                      </motion.div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* 5. BEYOND THE CODE SECTION */}
+          <section
+            id="beyond-the-code"
+            className="py-16 md:py-24 flex flex-col justify-center scroll-mt-20"
+          >
+            <div className="flex items-center gap-4 mb-14 md:mb-16">
+              <h2 className="text-2xl md:text-[32px] font-medium text-[var(--ink)]">
+                <span className="text-[var(--lavender)]">#</span>beyond-the-code
+              </h2>
+              <div className="h-[2px] bg-[var(--lavender)] w-48" />
+            </div>
+
+            <div className="flex flex-col-reverse lg:flex-row items-center lg:items-start justify-between gap-10">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full flex-1">
+                {HOBBY_COLUMNS.map((col, colIdx) => (
+                  <div
+                    key={colIdx}
+                    className={`flex flex-col gap-4 ${colIdx === 1 ? "sm:mt-6" : ""}`}
+                  >
+                    {col.map((item, idx) => (
+                      <motion.div
+                        key={item.title}
+                        initial={{ opacity: 0, y: 14 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.2 }}
+                        transition={{ duration: 0.35, delay: (colIdx + idx) * 0.06 }}
+                      >
+                        <GlowCard accent={item.accent}>
+                          <div
+                            className="px-3 py-1.5 text-sm font-semibold text-[var(--ink)] border-b-2 border-[var(--lead)]"
+                            style={{ backgroundColor: `${item.accent}42` }}
+                          >
+                            {item.title}
+                          </div>
+                          <p className="px-3 py-2.5 text-xs md:text-sm leading-relaxed text-[var(--lead)]">
+                            {item.text}
+                          </p>
+                        </GlowCard>
+                      </motion.div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+
+              <div className="hidden lg:block w-[280px] h-[240px] shrink-0">
+                <MemphisCluster variant="hobbies" />
+              </div>
+            </div>
+          </section>
+
+          {/* 6. CONTACTS SECTION */}
+          <section
+            id="contacts"
+            className="py-16 md:py-24 flex flex-col justify-center scroll-mt-20"
+          >
+            <div className="flex items-center gap-4 mb-14 md:mb-16">
+              <h2 className="text-2xl md:text-[32px] font-medium text-[var(--ink)]">
+                <span className="text-[var(--terracotta)]">#</span>contacts
+              </h2>
+              <div className="h-[2px] bg-[var(--terracotta)] w-56" />
+            </div>
+
+            <div className="flex flex-col-reverse md:flex-row justify-between items-center gap-12">
+              <div className="w-full max-w-[320px] h-[270px] shrink-0">
+                <MemphisCluster variant="contact" />
+              </div>
+
+              <div className="max-w-lg space-y-5 md:text-left">
+                <h2 className="text-2xl md:text-[30px] font-bold leading-snug text-[var(--ink)]">
+                  Let&apos;s Make Something Happen.
+                </h2>
+                <p className="text-sm md:text-base leading-relaxed text-[var(--lead)]">
+                  Open to opportunities, collaborations, or simply connecting with like-minded
+                  people. I&apos;d love to hear from you!
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <a
+                    href="mailto:chdaditisingh@gmail.com"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-2 border-2 border-[var(--lead)] bg-[#C87A65]/40 text-[var(--ink)] text-sm font-medium px-4 py-2.5 hover:bg-[#C87A65]/70 transition-colors glass-shadow"
+                  >
+                    <Mail size={16} /> Email Me
+                  </a>
+
+                  <a
+                    href="https://www.linkedin.com/in/aditi-singh-6903952a6/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 border-2 border-[var(--lead)] bg-[#B8A6DB]/45 text-[var(--ink)] text-sm font-medium px-4 py-2.5 hover:bg-[#B8A6DB]/75 transition-colors glass-shadow"
+                  >
+                    <Linkedin size={16} /> LinkedIn
+                  </a>
+
+                  <a
+                    href="https://github.com/aditii-07"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 border-2 border-[var(--lead)] bg-[#E3A33B]/40 text-[var(--ink)] text-sm font-medium px-4 py-2.5 hover:bg-[#E3A33B]/70 transition-colors glass-shadow"
+                  >
+                    <Github size={16} /> GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        {/* Footer */}
+        <footer
+          className={`border-t border-[var(--lead)]/20 py-10 relative z-10 backdrop-blur-md transition-colors duration-300 ${
+            darkMode ? "bg-black/45" : "bg-white/55"
+          }`}
+        >
+          <div className="max-w-[1040px] mx-auto px-6 text-center space-y-1.5">
+            <h3 className="text-sm md:text-base font-semibold text-[var(--ink)] tracking-wide">
+              That&apos;s a wrap.
+            </h3>
+            <p className="text-xs md:text-sm text-[var(--muted)]">
+              Until the next project, experiment, or questionable debugging decisions.
+            </p>
+          </div>
+        </footer>
+
+        {/* Toast Notification */}
+        <AnimatePresence>
+          {copied && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 20 }}
+              className="fixed bottom-6 right-6 bg-[var(--surface)] border-2 border-[var(--lead)] text-[var(--ink)] px-4 py-2.5 text-sm glass-shadow z-50 flex items-center gap-2"
+            >
+              <Check size={15} className="text-[var(--lavender)]" />
+              Email copied to clipboard!
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </>
+  );
+}
