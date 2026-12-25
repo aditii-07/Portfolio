@@ -209,33 +209,71 @@ function LoadingScreen() {
 }
 
 function MemphisCluster({ variant = "skills" }) {
+  const animStyles = (
+    <style>{`
+      @keyframes mc-float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-14px); }
+      }
+      @keyframes mc-float-alt {
+        0%, 100% { transform: translateY(0px) translateX(0px); }
+        50% { transform: translateY(12px) translateX(-8px); }
+      }
+      @keyframes mc-drift-x {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(16px); }
+      }
+      @keyframes mc-spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes mc-spin-rev {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes mc-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.16); }
+      }
+      @keyframes mc-sway {
+        0%, 100% { transform: rotate(-10deg) translateY(0px); }
+        50% { transform: rotate(10deg) translateY(-8px); }
+      }
+      .mc-el {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .mc-float { animation: mc-float 3.2s ease-in-out infinite; }
+      .mc-float-alt { animation: mc-float-alt 3.8s ease-in-out infinite; }
+      .mc-drift-x { animation: mc-drift-x 3.4s ease-in-out infinite; }
+      .mc-spin { animation: mc-spin 12s linear infinite; }
+      .mc-spin-rev { animation: mc-spin-rev 10s linear infinite; }
+      .mc-pulse { animation: mc-pulse 2.8s ease-in-out infinite; }
+      .mc-sway { animation: mc-sway 3.5s ease-in-out infinite; }
+    `}</style>
+  );
+
   if (variant === "skills") {
     return (
-      <svg viewBox="0 0 300 260" className="w-full h-full" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 300 260" className="w-full h-full overflow-visible" fill="none" aria-hidden="true">
+        {animStyles}
         <pattern id="dots-skills" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="1.5" fill="var(--lead)" fillOpacity="0.45" />
         </pattern>
-        <rect x="20" y="18" width="96" height="60" fill="url(#dots-skills)" />
-        <rect x="175" y="155" width="90" height="58" fill="url(#dots-skills)" />
+        <rect x="20" y="18" width="96" height="60" fill="url(#dots-skills)" className="mc-el mc-drift-x" />
+        <rect x="175" y="155" width="90" height="58" fill="url(#dots-skills)" className="mc-el mc-float-alt" />
 
-        <motion.g
-          animate={{ rotate: [0, 360] }}
-          transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
-          style={{ transformOrigin: "130px 100px" }}
-        >
-          <circle cx="130" cy="100" r="42" stroke="var(--lead)" strokeWidth="1.2" />
+        <g className="mc-el mc-spin">
+          <circle cx="130" cy="100" r="42" stroke="var(--lead)" strokeWidth="1.2" strokeDasharray="6 4" />
           <circle cx="130" cy="100" r="32" stroke="var(--lavender)" strokeWidth="1.4" />
-          <circle cx="130" cy="100" r="22" stroke="var(--lead)" strokeWidth="1.2" />
+          <circle cx="130" cy="100" r="22" stroke="var(--lead)" strokeWidth="1.2" strokeDasharray="4 4" />
           <circle cx="130" cy="100" r="12" stroke="var(--rose)" strokeWidth="1.5" />
-        </motion.g>
+        </g>
 
-        <motion.g
-          animate={{ y: [0, -7, 0] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        >
+        <g className="mc-el mc-float">
           <rect x="205" y="34" width="44" height="44" fill="var(--lavender)" fillOpacity="0.65" transform="rotate(45 227 56)" />
           <rect x="197" y="28" width="44" height="44" stroke="var(--lead)" strokeWidth="1.8" transform="rotate(45 219 50)" />
-        </motion.g>
+        </g>
 
         <path
           d="M24 180 L40 166 L56 180 L72 166 L88 180 L104 166 L120 180"
@@ -243,15 +281,26 @@ function MemphisCluster({ variant = "skills" }) {
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
+          className="mc-el mc-drift-x"
         />
 
-        <circle cx="72" cy="215" r="26" fill="var(--rose)" fillOpacity="0.6" />
-        <path d="M180 128 A26 26 0 0 1 232 128" stroke="var(--amber)" strokeWidth="3.5" strokeLinecap="round" />
+        <circle cx="72" cy="215" r="26" fill="var(--rose)" fillOpacity="0.6" className="mc-el mc-pulse" />
+        <path
+          d="M180 128 A26 26 0 0 1 232 128"
+          stroke="var(--amber)"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          className="mc-el mc-sway"
+        />
 
-        <polygon points="150,220 168,244 132,244" fill="var(--amber)" fillOpacity="0.7" />
-        <g stroke="var(--lead)" strokeWidth="1.8" strokeLinecap="round">
+        <polygon points="150,220 168,244 132,244" fill="var(--amber)" fillOpacity="0.7" className="mc-el mc-float" />
+        <g stroke="var(--lead)" strokeWidth="1.8" strokeLinecap="round" className="mc-el mc-spin">
           <path d="M250 100 L260 110 M260 100 L250 110" />
+        </g>
+        <g stroke="var(--lead)" strokeWidth="1.8" strokeLinecap="round" className="mc-el mc-spin-rev">
           <path d="M268 100 L278 110 M278 100 L268 110" />
+        </g>
+        <g stroke="var(--lead)" strokeWidth="1.8" strokeLinecap="round" className="mc-el mc-float-alt">
           <path d="M24 120 L34 130 M34 120 L24 130" />
         </g>
       </svg>
@@ -260,55 +309,61 @@ function MemphisCluster({ variant = "skills" }) {
 
   if (variant === "hobbies") {
     return (
-      <svg viewBox="0 0 300 240" className="w-full h-full" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 300 240" className="w-full h-full overflow-visible" fill="none" aria-hidden="true">
+        {animStyles}
         <pattern id="dots-hobbies" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="1.5" fill="var(--terracotta)" fillOpacity="0.6" />
         </pattern>
-        <circle cx="80" cy="110" r="46" fill="url(#dots-hobbies)" />
+        <circle cx="80" cy="110" r="46" fill="url(#dots-hobbies)" className="mc-el mc-pulse" />
 
-        <motion.g
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-        >
+        <g className="mc-el mc-sway">
           <polygon points="210,36 254,108 166,108" fill="var(--amber)" fillOpacity="0.65" />
           <polygon points="198,28 242,100 154,100" stroke="var(--lead)" strokeWidth="1.8" />
-        </motion.g>
+        </g>
 
-        <rect x="42" y="148" width="76" height="28" rx="14" fill="var(--lavender)" fillOpacity="0.65" />
-        <rect x="52" y="158" width="76" height="28" rx="14" stroke="var(--lead)" strokeWidth="1.8" />
+        <g className="mc-el mc-drift-x">
+          <rect x="42" y="148" width="76" height="28" rx="14" fill="var(--lavender)" fillOpacity="0.65" />
+          <rect x="52" y="158" width="76" height="28" rx="14" stroke="var(--lead)" strokeWidth="1.8" />
+        </g>
 
         <path
           d="M158 175 Q 176 155, 194 175 T 230 175 T 266 175"
           stroke="var(--rose)"
           strokeWidth="3"
           strokeLinecap="round"
+          className="mc-el mc-float-alt"
         />
 
-        <circle cx="136" cy="52" r="16" fill="var(--terracotta)" fillOpacity="0.55" />
-        <path d="M238 198 L250 210 M250 198 L238 210" stroke="var(--lead)" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="258" cy="138" r="10" stroke="var(--lavender)" strokeWidth="2.5" />
+        <circle cx="136" cy="52" r="16" fill="var(--terracotta)" fillOpacity="0.55" className="mc-el mc-float" />
+        <path
+          d="M238 198 L250 210 M250 198 L238 210"
+          stroke="var(--lead)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          className="mc-el mc-spin"
+        />
+        <circle cx="258" cy="138" r="10" stroke="var(--lavender)" strokeWidth="2.5" className="mc-el mc-pulse" />
       </svg>
     );
   }
 
   return (
-    <svg viewBox="0 0 300 260" className="w-full h-full" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 300 260" className="w-full h-full overflow-visible" fill="none" aria-hidden="true">
+      {animStyles}
       <pattern id="dots-contact" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
         <circle cx="2" cy="2" r="1.5" fill="var(--lead)" fillOpacity="0.45" />
       </pattern>
-      <rect x="165" y="22" width="102" height="62" fill="url(#dots-contact)" />
+      <rect x="165" y="22" width="102" height="62" fill="url(#dots-contact)" className="mc-el mc-drift-x" />
 
-      <rect x="42" y="42" width="74" height="74" fill="var(--rose)" fillOpacity="0.55" />
-      <rect x="58" y="58" width="74" height="74" stroke="var(--lead)" strokeWidth="1.8" />
+      <g className="mc-el mc-float">
+        <rect x="42" y="42" width="74" height="74" fill="var(--rose)" fillOpacity="0.55" />
+        <rect x="58" y="58" width="74" height="74" stroke="var(--lead)" strokeWidth="1.8" />
+      </g>
 
-      <motion.g
-        animate={{ rotate: [0, -10, 0, 10, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        style={{ transformOrigin: "205px 155px" }}
-      >
+      <g className="mc-el mc-spin">
         <circle cx="205" cy="155" r="46" fill="var(--amber)" fillOpacity="0.55" />
-        <circle cx="192" cy="144" r="46" stroke="var(--lead)" strokeWidth="1.8" />
-      </motion.g>
+        <circle cx="192" cy="144" r="46" stroke="var(--lead)" strokeWidth="1.8" strokeDasharray="8 5" />
+      </g>
 
       <path
         d="M32 188 L50 172 L68 188 L86 172 L104 188 L122 172"
@@ -316,11 +371,19 @@ function MemphisCluster({ variant = "skills" }) {
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
+        className="mc-el mc-drift-x"
       />
 
-      <path d="M56 226 A28 28 0 0 1 112 226 Z" fill="var(--terracotta)" fillOpacity="0.65" />
-      <g stroke="var(--lead)" strokeWidth="2" strokeLinecap="round">
+      <path
+        d="M56 226 A28 28 0 0 1 112 226 Z"
+        fill="var(--terracotta)"
+        fillOpacity="0.65"
+        className="mc-el mc-sway"
+      />
+      <g stroke="var(--lead)" strokeWidth="2" strokeLinecap="round" className="mc-el mc-spin">
         <path d="M138 220 L148 230 M148 220 L138 230" />
+      </g>
+      <g stroke="var(--lead)" strokeWidth="2" strokeLinecap="round" className="mc-el mc-spin-rev">
         <path d="M158 220 L168 230 M168 220 L158 230" />
       </g>
     </svg>
@@ -464,16 +527,16 @@ export default function PortfolioPage() {
           className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-[var(--lead)]/20 shadow-sm transition-colors duration-300"
           style={{ backgroundColor: "var(--nav-bg)" }}
         >
-          <div className="w-full px-6 md:px-10 lg:px-12 py-3 flex items-center justify-between gap-4">
+          <div className="w-full px-6 md:px-12 lg:px-16 py-3.5 flex items-center justify-between gap-4">
             <a
               href="#home"
-              className="flex items-center gap-1 text-[var(--ink)] group shrink-0"
+              className="flex items-center gap-1 text-[var(--ink)] group shrink-0 md:ml-4"
             >
-              <span className="text-[var(--muted)] text-sm md:text-base font-medium">&lt;</span>
-              <span className="font-script text-2xl md:text-[30px] leading-none px-1.5 text-[var(--ink)] group-hover:text-[var(--lavender)] transition-colors">
+              <span className="text-[var(--muted)] text-sm md:text-base font-medium leading-none">&lt;</span>
+              <span className="font-script text-2xl md:text-[30px] leading-none px-1.5 translate-y-[2px] text-[var(--ink)] group-hover:text-[var(--lavender)] transition-colors">
                 Aditi Singh
               </span>
-              <span className="text-[var(--muted)] text-sm md:text-base font-medium">/&gt;</span>
+              <span className="text-[var(--muted)] text-sm md:text-base font-medium leading-none">/&gt;</span>
             </a>
 
             <div className="flex items-center gap-4 md:gap-6">
@@ -593,7 +656,7 @@ export default function PortfolioPage() {
 
                   {/* Cute floating sparkles & mini code chip */}
                   <motion.div
-                    className="absolute -top-5 -left-4 z-20 p-2 rounded-full border-2 border-[var(--lead)] bg-[var(--surface)] text-[var(--amber)] glass-shadow"
+                    className="absolute -top-5 -left-4 z-20 p-2 rounded-full border-2 border-[var(--lead)] bg-[var(--surface)] text-[var(--amber)] hover:bg-[var(--amber)] hover:text-[#1B1620] transition-colors cursor-pointer glass-shadow"
                     animate={{ y: [0, -9, 0], rotate: [0, 14, 0] }}
                     transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
                   >
@@ -601,22 +664,26 @@ export default function PortfolioPage() {
                   </motion.div>
 
                   <motion.div
-                    className="absolute -top-4 right-6 z-20 px-2.5 py-1 border-2 border-[var(--lead)] bg-[var(--lavender)]/90 text-[#1B1620] text-[11px] font-bold flex items-center gap-1 glass-shadow"
-                    animate={{ y: [0, 7, 0], rotate: [2, -2, 2] }}
-                    transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute -top-4 right-6 z-20 px-2.5 py-1 border-2 border-[var(--lead)] bg-[var(--lavender)] text-[#1B1620] hover:bg-[var(--amber)] hover:text-[#1B1620] transition-colors cursor-pointer text-[11px] font-bold flex items-center justify-center glass-shadow"
+                    animate={{ y: [0, -10, 0], rotate: [3, -3, 3] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                   >
-                    <Code2 size={12} /> &lt;/&gt;
+                    &lt;/&gt;
                   </motion.div>
 
                   <motion.div
-                    className="absolute top-1/2 -right-5 z-20 p-1.5 rounded-full border-2 border-[var(--lead)] bg-[var(--surface)] text-[var(--rose)] glass-shadow"
+                    className="absolute top-1/2 -right-5 z-20 p-1.5 rounded-full border-2 border-[var(--lead)] bg-[var(--surface)] text-[var(--rose)] hover:bg-[var(--rose)] hover:text-[#1B1620] transition-colors cursor-pointer glass-shadow"
                     animate={{ y: [0, -10, 0], scale: [1, 1.12, 1] }}
                     transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
                   >
                     <Star size={14} className="fill-current" />
                   </motion.div>
 
-                  <div className="w-full h-full border-2 border-[var(--lead)] bg-[var(--surface)] flex items-center justify-center overflow-hidden relative glass-shadow">
+                  <motion.div
+                    className="w-full h-full border-2 border-[var(--lead)] bg-[var(--surface)] flex items-center justify-center overflow-hidden relative glass-shadow"
+                    animate={{ y: [0, -6, 0] }}
+                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                  >
                     <img
                       src={heroImage}
                       alt="Girl coding on laptop with plants"
@@ -637,7 +704,7 @@ export default function PortfolioPage() {
                       onChange={handleImageUpload}
                       className="hidden"
                     />
-                  </div>
+                  </motion.div>
                 </div>
 
                 <div className="w-full max-w-[380px] border-2 border-t-0 border-[var(--lead)] px-3 py-2 flex items-center gap-2.5 text-sm bg-[var(--surface)]">
@@ -698,9 +765,9 @@ export default function PortfolioPage() {
                     transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
                   />
 
-                  {/* Cute floating coffee & heart & sparkle badges */}
+                  {/* Cute floating coffee & heart badges */}
                   <motion.div
-                    className="absolute -top-4 -right-3 z-20 p-2 rounded-full border-2 border-[var(--lead)] bg-[var(--surface)] text-[var(--terracotta)] glass-shadow"
+                    className="absolute -top-4 -right-3 z-20 p-2 rounded-full border-2 border-[var(--lead)] bg-[var(--surface)] text-[var(--terracotta)] hover:bg-[var(--terracotta)] hover:text-[#1B1620] transition-colors cursor-pointer glass-shadow"
                     animate={{ y: [0, -8, 0], rotate: [-8, 8, -8] }}
                     transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
                   >
@@ -708,7 +775,7 @@ export default function PortfolioPage() {
                   </motion.div>
 
                   <motion.div
-                    className="absolute bottom-6 -left-5 z-20 p-1.5 rounded-full border-2 border-[var(--lead)] bg-[var(--surface)] text-[var(--rose)] glass-shadow"
+                    className="absolute bottom-6 -left-5 z-20 p-1.5 rounded-full border-2 border-[var(--lead)] bg-[var(--surface)] text-[var(--rose)] hover:bg-[var(--rose)] hover:text-[#1B1620] transition-colors cursor-pointer glass-shadow"
                     animate={{ y: [0, 8, 0], scale: [1, 1.15, 1] }}
                     transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
                   >
@@ -716,20 +783,16 @@ export default function PortfolioPage() {
                   </motion.div>
 
                   <motion.div
-                    className="absolute top-12 -right-5 z-20 text-[var(--amber)]"
-                    animate={{ rotate: [0, 180, 360], scale: [0.9, 1.15, 0.9] }}
-                    transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+                    className="w-full h-full border-2 border-[var(--lead)] bg-[var(--surface)] overflow-hidden glass-shadow"
+                    animate={{ y: [0, -6, 0] }}
+                    transition={{ duration: 5.4, repeat: Infinity, ease: "easeInOut" }}
                   >
-                    <Sparkles size={16} />
-                  </motion.div>
-
-                  <div className="w-full h-full border-2 border-[var(--lead)] bg-[var(--surface)] overflow-hidden glass-shadow">
                     <img
                       src={aboutImage}
                       alt="Laptop with coffee and croissant"
                       className="w-full h-full object-cover"
                     />
-                  </div>
+                  </motion.div>
                 </div>
               </div>
             </div>
@@ -956,7 +1019,7 @@ export default function PortfolioPage() {
                 ))}
               </div>
 
-              <div className="hidden lg:block w-[280px] h-[240px] shrink-0">
+              <div className="hidden lg:block w-[360px] h-[300px] shrink-0 self-center">
                 <MemphisCluster variant="hobbies" />
               </div>
             </div>
