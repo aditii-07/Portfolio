@@ -22,49 +22,70 @@ import {
 
 const PROJECTS = [
   {
+    id: "insyte",
     title: "Insyte",
-    stack: "Python • MongoDB • FastAPI • Scikit-Learn",
+    stack: "Python • FastAPI • MongoDB • Scikit-Learn • NLP • HTML5 • CSS3 • JavaScript",
     description:
-      "Full-stack e-commerce shopper portal and machine learning product recommendation system featuring synthesized customer profiles, review media galleries, and Excel dataset exports.",
-    github: "https://github.com/aditii-07/insyte",
-    tag: "Full-Stack / ML",
+      "AI-powered e-commerce analytics platform featuring personalized recommendations, customer behavior analysis, NLP-based sentiment classification, and predictive risk assessment.",
+    github: "https://github.com/aditii-07/Insyte",
+    demo: null,
+    tag: "Full-Stack / AI & Analytics",
     accent: "#B8A6DB",
   },
   {
-    title: "Galaxy Compass",
-    stack: "Python • Data Analytics • Web",
+    id: "contractlens",
+    title: "ContractLens",
+    stack: "Python • PyTorch • DistilBERT • Hugging Face Transformers • PyMuPDF • Streamlit",
     description:
-      "Interactive exploration and navigation tool built to organize complex datasets into clear, actionable insights.",
-    github: "https://github.com/aditii-07",
-    tag: "Analytics",
-    accent: "#E3A33B",
-  },
-  {
-    title: "SignSight",
-    stack: "Python • Computer Vision • ML",
-    description:
-      "Machine learning application focused on visual recognition and accessible real-time interpretation.",
-    github: "https://github.com/aditii-07",
-    tag: "Computer Vision",
+      "AI-powered contract analysis using fine-tuned DistilBERT for 15-category clause classification, preliminary risk insights, and automated PDF report generation.",
+    github: "https://github.com/aditii-07/ContractLens",
+    demo: "https://contractlens-csvqqnjtdpl7ptkydao7wq.streamlit.app/",
+    tag: "NLP / AI",
     accent: "#DA8AA7",
   },
   {
-    title: "Banking Transaction Tracking System",
-    stack: "SQL • DBMS • Views • Triggers • Cursors",
+    id: "galaxy-compass",
+    title: "Galaxy Compass",
+    stack: "Python • Flask • Groq API • HTML5 • CSS3 • JavaScript",
     description:
-      "Relational database schema for transaction tracking and fraud detection, complete with ER modeling, DDL/DML queries, views, triggers, and cursors.",
-    github: "https://github.com/aditii-07",
-    tag: "Database",
+      "AI-powered Samsung smartphone recommendation platform featuring preference-based ranking, interactive quizzes, personalized product discovery, and upgrade recommendations across 47 devices.",
+    github: "https://github.com/aditii-07/Samsung-recommendation",
+    demo: "https://samsung-recommendation.onrender.com/",
+    tag: "Full-Stack / AI",
+    accent: "#E3A33B",
+  },
+  {
+    id: "signsight",
+    title: "SignSight",
+    stack: "Python • TensorFlow • Keras • CNN • Streamlit • NumPy • Matplotlib",
+    description:
+      "Custom CNN-based traffic sign classification system trained on GTSRB, recognizing 43 categories through an interactive Streamlit image prediction interface.",
+    github: "https://github.com/aditii-07/SignSight",
+    demo: "https://signsight-7jsatq7drf9jldeubtuqky.streamlit.app/",
+    tag: "Machine Learning / Computer Vision",
     accent: "#C87A65",
   },
   {
-    title: "EduEngage AI",
-    stack: "Gen AI • Python • Web",
+    id: "ecosort",
+    title: "EcoSort",
+    stack: "Python • PyTorch • Torchvision • ResNet-18 • Transfer Learning • Jupyter Notebook",
     description:
-      "Prototype developed during the Gen AI Workshop-Hackathon at SRM IST to enhance student engagement in virtual learning environments.",
-    github: "https://github.com/aditii-07",
-    tag: "Hackathon",
+      "Transfer learning-based waste classification system categorizing 12 waste classes, comparing neural network architectures, and mapping predictions to appropriate disposal categories.",
+    github: "https://github.com/aditii-07/EcoSort",
+    demo: null,
+    tag: "Machine Learning / Computer Vision",
     accent: "#B8A6DB",
+  },
+  {
+    id: "helio",
+    title: "Helio",
+    stack: "Python • Deep Learning • Computer Vision",
+    description:
+      "Machine learning-based solar panel defect detection project exploring automated visual inspection and identification of potential panel damage.",
+    github: "https://github.com/aditii-07/Helio",
+    demo: null,
+    tag: "Machine Learning / Computer Vision",
+    accent: "#E3A33B",
   },
 ];
 
@@ -152,6 +173,135 @@ const NAV_ITEMS = [
   { id: "beyond-the-code", label: "beyond", color: "#B8A6DB" },
   { id: "contacts", label: "contacts", color: "#C87A65" },
 ];
+
+function ProjectArtwork({ id, accent = "#B8A6DB" }) {
+  if (id === "insyte") {
+    return (
+      <svg viewBox="0 0 260 110" className="w-full h-full" fill="none" aria-hidden="true">
+        <line x1="28" y1="88" x2="232" y2="88" stroke="var(--lead)" strokeWidth="1.5" strokeOpacity="0.45" />
+        <line x1="28" y1="62" x2="232" y2="62" stroke="var(--lead)" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="3 4" />
+        <line x1="28" y1="36" x2="232" y2="36" stroke="var(--lead)" strokeWidth="1" strokeOpacity="0.2" strokeDasharray="3 4" />
+        <rect x="44" y="64" width="18" height="24" rx="2" fill={accent} fillOpacity="0.4" stroke="var(--lead)" strokeWidth="1.2" />
+        <rect x="76" y="48" width="18" height="40" rx="2" fill={accent} fillOpacity="0.6" stroke="var(--lead)" strokeWidth="1.2" />
+        <rect x="108" y="56" width="18" height="32" rx="2" fill={accent} fillOpacity="0.45" stroke="var(--lead)" strokeWidth="1.2" />
+        <rect x="140" y="34" width="18" height="54" rx="2" fill={accent} fillOpacity="0.75" stroke="var(--lead)" strokeWidth="1.2" />
+        <rect x="172" y="44" width="18" height="44" rx="2" fill={accent} fillOpacity="0.5" stroke="var(--lead)" strokeWidth="1.2" />
+        <rect x="204" y="24" width="18" height="64" rx="2" fill={accent} fillOpacity="0.9" stroke="var(--lead)" strokeWidth="1.2" />
+        <path
+          d="M53 56 L85 38 L117 48 L149 26 L181 36 L213 16"
+          stroke="var(--ink)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="53" cy="56" r="3" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.8" />
+        <circle cx="85" cy="38" r="3" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.8" />
+        <circle cx="117" cy="48" r="3" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.8" />
+        <circle cx="149" cy="26" r="3" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.8" />
+        <circle cx="181" cy="36" r="3" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.8" />
+        <circle cx="213" cy="16" r="3.5" fill={accent} stroke="var(--ink)" strokeWidth="1.8" />
+      </svg>
+    );
+  }
+
+  if (id === "contractlens") {
+    return (
+      <svg viewBox="0 0 260 110" className="w-full h-full" fill="none" aria-hidden="true">
+        <rect x="76" y="14" width="76" height="84" rx="4" fill="var(--surface)" stroke="var(--lead)" strokeWidth="1.6" />
+        <line x1="90" y1="30" x2="136" y2="30" stroke="var(--lead)" strokeWidth="2.5" strokeLinecap="round" strokeOpacity="0.55" />
+        <rect x="88" y="40" width="52" height="7" rx="2" fill={accent} fillOpacity="0.7" />
+        <line x1="90" y1="56" x2="134" y2="56" stroke="var(--lead)" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.35" />
+        <rect x="88" y="64" width="44" height="7" rx="2" fill="var(--amber)" fillOpacity="0.55" />
+        <line x1="90" y1="80" x2="128" y2="80" stroke="var(--lead)" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.35" />
+        <circle cx="152" cy="54" r="24" fill="var(--surface)" fillOpacity="0.88" stroke="var(--ink)" strokeWidth="2.2" />
+        <circle cx="152" cy="54" r="17" fill={accent} fillOpacity="0.22" stroke={accent} strokeWidth="1.5" strokeDasharray="3 3" />
+        <line x1="169" y1="71" x2="188" y2="90" stroke="var(--ink)" strokeWidth="3.5" strokeLinecap="round" />
+        <path d="M144 54 L150 60 L161 48" stroke="var(--ink)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
+  if (id === "galaxy-compass") {
+    return (
+      <svg viewBox="0 0 260 110" className="w-full h-full" fill="none" aria-hidden="true">
+        <circle cx="130" cy="55" r="42" stroke="var(--lead)" strokeWidth="1.2" strokeOpacity="0.35" strokeDasharray="4 4" />
+        <circle cx="130" cy="55" r="30" fill="var(--surface)" fillOpacity="0.65" stroke="var(--lead)" strokeWidth="1.8" />
+        <line x1="130" y1="8" x2="130" y2="18" stroke="var(--lead)" strokeWidth="1.8" strokeLinecap="round" />
+        <line x1="130" y1="92" x2="130" y2="102" stroke="var(--lead)" strokeWidth="1.8" strokeLinecap="round" />
+        <line x1="82" y1="55" x2="92" y2="55" stroke="var(--lead)" strokeWidth="1.8" strokeLinecap="round" />
+        <line x1="168" y1="55" x2="178" y2="55" stroke="var(--lead)" strokeWidth="1.8" strokeLinecap="round" />
+        <polygon points="148,37 134,59 126,51" fill={accent} stroke="var(--ink)" strokeWidth="1.4" strokeLinejoin="round" />
+        <polygon points="112,73 126,51 134,59" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.4" strokeLinejoin="round" />
+        <circle cx="130" cy="55" r="3.5" fill="var(--ink)" />
+        <circle cx="64" cy="30" r="3" fill={accent} />
+        <circle cx="198" cy="28" r="2.5" fill="var(--lavender)" />
+        <circle cx="192" cy="82" r="3.5" fill="var(--rose)" fillOpacity="0.8" />
+        <rect x="44" y="66" width="22" height="30" rx="3" fill="var(--surface)" stroke="var(--lead)" strokeWidth="1.4" />
+        <rect x="48" y="71" width="14" height="18" rx="1" fill={accent} fillOpacity="0.35" />
+      </svg>
+    );
+  }
+
+  if (id === "signsight") {
+    return (
+      <svg viewBox="0 0 260 110" className="w-full h-full" fill="none" aria-hidden="true">
+        <path d="M84 22 H72 V34" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M176 22 H188 V34" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M84 90 H72 V78" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M176 90 H188 V78" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <polygon points="130,22 162,78 98,78" fill="var(--surface)" stroke="var(--lead)" strokeWidth="2" strokeLinejoin="round" />
+        <polygon points="130,30 154,73 106,73" fill={accent} fillOpacity="0.35" stroke={accent} strokeWidth="1.8" strokeLinejoin="round" />
+        <line x1="130" y1="44" x2="130" y2="59" stroke="var(--ink)" strokeWidth="2.8" strokeLinecap="round" />
+        <circle cx="130" cy="66" r="2.2" fill="var(--ink)" />
+        <line x1="78" y1="56" x2="182" y2="56" stroke={accent} strokeWidth="1.5" strokeDasharray="4 4" strokeOpacity="0.85" />
+      </svg>
+    );
+  }
+
+  if (id === "ecosort") {
+    return (
+      <svg viewBox="0 0 260 110" className="w-full h-full" fill="none" aria-hidden="true">
+        <g transform="translate(130 56)">
+          <circle cx="0" cy="0" r="38" stroke="var(--lead)" strokeWidth="1.2" strokeOpacity="0.28" strokeDasharray="4 4" />
+          <path d="M-24 -6 A25 25 0 0 1 12 -22" stroke="var(--ink)" strokeWidth="2.2" strokeLinecap="round" />
+          <polygon points="16,-19 9,-26 11,-15" fill="var(--ink)" />
+          <path d="M23 -4 A25 25 0 0 1 -6 24" stroke={accent} strokeWidth="2.6" strokeLinecap="round" />
+          <polygon points="-10,21 -3,28 -4,17" fill={accent} />
+          <path d="M-19 16 A25 25 0 0 1 -24 -6" stroke="var(--lead)" strokeWidth="2.2" strokeLinecap="round" />
+          <path
+            d="M0 -13 C12 -10 14 2 0 13 C-14 2 -12 -10 0 -13 Z"
+            fill={accent}
+            fillOpacity="0.45"
+            stroke="var(--ink)"
+            strokeWidth="1.6"
+          />
+          <line x1="0" y1="-6" x2="0" y2="11" stroke="var(--ink)" strokeWidth="1.5" strokeLinecap="round" />
+        </g>
+      </svg>
+    );
+  }
+
+  // helio: sleek solar panel grid + subtle sun motif + inspection highlight
+  return (
+    <svg viewBox="0 0 260 110" className="w-full h-full" fill="none" aria-hidden="true">
+      <circle cx="204" cy="26" r="11" fill={accent} fillOpacity="0.7" stroke="var(--ink)" strokeWidth="1.5" />
+      <g stroke={accent} strokeWidth="1.5" strokeLinecap="round">
+        <line x1="204" y1="8" x2="204" y2="11" />
+        <line x1="204" y1="41" x2="204" y2="44" />
+        <line x1="186" y1="26" x2="189" y2="26" />
+        <line x1="219" y1="26" x2="222" y2="26" />
+      </g>
+      <polygon points="58,34 176,34 196,86 38,86" fill="var(--surface)" stroke="var(--ink)" strokeWidth="2" strokeLinejoin="round" />
+      <line x1="97" y1="34" x2="90" y2="86" stroke="var(--lead)" strokeWidth="1.3" strokeOpacity="0.6" />
+      <line x1="137" y1="34" x2="144" y2="86" stroke="var(--lead)" strokeWidth="1.3" strokeOpacity="0.6" />
+      <line x1="51" y1="51" x2="183" y2="51" stroke="var(--lead)" strokeWidth="1.3" strokeOpacity="0.6" />
+      <line x1="45" y1="68" x2="189" y2="68" stroke="var(--lead)" strokeWidth="1.3" strokeOpacity="0.6" />
+      <polygon points="97,51 139,51 141,68 93,68" fill={accent} fillOpacity="0.45" stroke={accent} strokeWidth="1.6" />
+      <path d="M108 55 L118 62 L126 57" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="117" cy="60" r="16" stroke="var(--ink)" strokeWidth="1.3" strokeDasharray="3 3" />
+    </svg>
+  );
+}
 
 function GlowCard({ accent = "#B8A6DB", className = "", children }) {
   return (
@@ -593,7 +743,7 @@ export default function PortfolioPage() {
         </header>
 
         {/* Main Content */}
-        <main className="max-w-[1040px] mx-auto px-6 relative z-10">
+        <main className="max-w-[1260px] mx-auto px-6 relative z-10">
           {/* 1. HERO SECTION */}
           <section
             id="home"
@@ -721,7 +871,7 @@ export default function PortfolioPage() {
           {/* 2. ABOUT ME SECTION */}
           <section
             id="about-me"
-            className="py-16 md:py-24 flex flex-col justify-center scroll-mt-20"
+            className="min-h-[88vh] py-20 md:py-28 flex flex-col justify-center scroll-mt-20"
           >
             <div className="flex items-center gap-4 mb-14 md:mb-16">
               <h2 className="text-2xl md:text-[32px] font-medium text-[var(--ink)]">
@@ -801,7 +951,7 @@ export default function PortfolioPage() {
           {/* 3. PROJECTS SECTION — Infinite fluid marquee + All grid toggle */}
           <section
             id="projects"
-            className="py-16 md:py-24 flex flex-col justify-center scroll-mt-20"
+            className="min-h-[88vh] py-20 md:py-28 flex flex-col justify-center scroll-mt-20"
           >
             <div className="flex flex-wrap items-center justify-between gap-4 mb-10 md:mb-12">
               <div className="flex items-center gap-4 flex-1 min-w-[220px]">
@@ -837,14 +987,14 @@ export default function PortfolioPage() {
                       className="w-[310px] sm:w-[340px] shrink-0"
                     >
                       <div
-                        className="h-40 border-b-2 border-[var(--lead)] p-4 flex flex-col justify-between"
-                        style={{ backgroundColor: `${proj.accent}42` }}
+                        className="h-40 border-b-2 border-[var(--lead)] p-3 flex flex-col justify-between relative overflow-hidden"
+                        style={{ backgroundColor: `${proj.accent}35` }}
                       >
-                        <span className="text-[11px] uppercase tracking-wider text-[var(--ink)] border border-[var(--lead)] bg-[var(--surface)]/80 px-2 py-0.5 self-start">
+                        <span className="text-[10px] uppercase tracking-wider text-[var(--ink)] border border-[var(--lead)] bg-[var(--surface)]/90 px-2 py-0.5 self-start z-10">
                           {proj.tag}
                         </span>
-                        <div className="text-xs text-[var(--lead)]/80 border border-dashed border-[var(--lead)]/60 px-2.5 py-2 text-center bg-[var(--surface)]/50">
-                          Image placeholder — add screenshot later
+                        <div className="absolute inset-0 pt-6 px-3 pb-2 flex items-center justify-center">
+                          <ProjectArtwork id={proj.id} accent={proj.accent} />
                         </div>
                       </div>
 
@@ -862,14 +1012,27 @@ export default function PortfolioPage() {
                           </p>
                         </div>
 
-                        <a
-                          href={proj.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-2 border-2 border-[var(--lead)] bg-[var(--bg)] text-[var(--ink)] text-sm px-4 py-1.5 self-start hover:bg-[#B8A6DB]/45 transition-colors"
-                        >
-                          GitHub <ExternalLink size={14} />
-                        </a>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <a
+                            href={proj.github}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 border-2 border-[var(--lead)] bg-[var(--bg)] text-[var(--ink)] text-xs sm:text-sm px-3.5 py-1.5 hover:bg-[#B8A6DB]/45 transition-colors"
+                          >
+                            GitHub <ExternalLink size={13} />
+                          </a>
+                          {proj.demo && (
+                            <a
+                              href={proj.demo}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 border-2 border-[var(--lead)] text-[var(--ink)] text-xs sm:text-sm px-3.5 py-1.5 hover:opacity-85 transition-opacity"
+                              style={{ backgroundColor: `${proj.accent}55` }}
+                            >
+                              Live Demo <ExternalLink size={13} />
+                            </a>
+                          )}
+                        </div>
                       </div>
                     </GlowCard>
                   ))}
@@ -887,14 +1050,14 @@ export default function PortfolioPage() {
                     <GlowCard accent={proj.accent}>
                       <div className="grid grid-cols-1 md:grid-cols-12">
                         <div
-                          className="md:col-span-4 min-h-[160px] border-b-2 md:border-b-0 md:border-r-2 border-[var(--lead)] p-4 flex flex-col justify-between"
-                          style={{ backgroundColor: `${proj.accent}42` }}
+                          className="md:col-span-4 min-h-[160px] border-b-2 md:border-b-0 md:border-r-2 border-[var(--lead)] p-3 flex flex-col justify-between relative overflow-hidden"
+                          style={{ backgroundColor: `${proj.accent}35` }}
                         >
-                          <span className="text-[11px] uppercase tracking-wider text-[var(--ink)] border border-[var(--lead)] bg-[var(--surface)]/80 px-2 py-0.5 self-start">
+                          <span className="text-[10px] uppercase tracking-wider text-[var(--ink)] border border-[var(--lead)] bg-[var(--surface)]/90 px-2 py-0.5 self-start z-10">
                             {proj.tag}
                           </span>
-                          <div className="text-xs text-[var(--lead)]/80 border border-dashed border-[var(--lead)]/60 px-2.5 py-2 text-center bg-[var(--surface)]/50">
-                            Image placeholder — add screenshot later
+                          <div className="w-full h-28 flex items-center justify-center">
+                            <ProjectArtwork id={proj.id} accent={proj.accent} />
                           </div>
                         </div>
 
@@ -909,14 +1072,27 @@ export default function PortfolioPage() {
                             </p>
                           </div>
 
-                          <a
-                            href={proj.github}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-2 border-2 border-[var(--lead)] bg-[var(--bg)] text-[var(--ink)] text-sm px-4 py-1.5 self-start hover:bg-[#B8A6DB]/45 transition-colors"
-                          >
-                            GitHub <ExternalLink size={14} />
-                          </a>
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <a
+                              href={proj.github}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 border-2 border-[var(--lead)] bg-[var(--bg)] text-[var(--ink)] text-sm px-4 py-1.5 hover:bg-[#B8A6DB]/45 transition-colors"
+                            >
+                              GitHub <ExternalLink size={14} />
+                            </a>
+                            {proj.demo && (
+                              <a
+                                href={proj.demo}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1.5 border-2 border-[var(--lead)] text-[var(--ink)] text-sm px-4 py-1.5 hover:opacity-85 transition-opacity"
+                                style={{ backgroundColor: `${proj.accent}55` }}
+                              >
+                                Live Demo <ExternalLink size={14} />
+                              </a>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </GlowCard>
@@ -929,7 +1105,7 @@ export default function PortfolioPage() {
           {/* 4. SKILLS SECTION */}
           <section
             id="skills"
-            className="py-16 md:py-24 flex flex-col justify-center scroll-mt-20"
+            className="min-h-[88vh] py-20 md:py-28 flex flex-col justify-center scroll-mt-20"
           >
             <div className="flex items-center gap-4 mb-14 md:mb-16">
               <h2 className="text-2xl md:text-[32px] font-medium text-[var(--ink)]">
@@ -956,12 +1132,12 @@ export default function PortfolioPage() {
                       >
                         <GlowCard accent={box.accent}>
                           <div
-                            className="px-3 py-2 text-[15px] font-semibold text-[var(--ink)] border-b-2 border-[var(--lead)]"
+                            className="px-4 py-2.5 text-[15px] font-semibold text-[var(--ink)] border-b-2 border-[var(--lead)]"
                             style={{ backgroundColor: `${box.accent}42` }}
                           >
                             {box.title}
                           </div>
-                          <ul className="px-3 py-3 text-sm leading-relaxed text-[var(--lead)] space-y-1">
+                          <ul className="px-4 py-4 text-sm leading-relaxed text-[var(--lead)] space-y-1.5">
                             {box.items.map((item) => (
                               <li key={item}>• {item}</li>
                             ))}
@@ -978,7 +1154,7 @@ export default function PortfolioPage() {
           {/* 5. BEYOND THE CODE SECTION */}
           <section
             id="beyond-the-code"
-            className="py-16 md:py-24 flex flex-col justify-center scroll-mt-20"
+            className="min-h-[88vh] py-20 md:py-28 flex flex-col justify-center scroll-mt-20"
           >
             <div className="flex items-center gap-4 mb-14 md:mb-16">
               <h2 className="text-2xl md:text-[32px] font-medium text-[var(--ink)]">
@@ -1004,12 +1180,12 @@ export default function PortfolioPage() {
                       >
                         <GlowCard accent={item.accent}>
                           <div
-                            className="px-3 py-1.5 text-sm font-semibold text-[var(--ink)] border-b-2 border-[var(--lead)]"
+                            className="px-4 py-2.5 text-sm font-semibold text-[var(--ink)] border-b-2 border-[var(--lead)]"
                             style={{ backgroundColor: `${item.accent}42` }}
                           >
                             {item.title}
                           </div>
-                          <p className="px-3 py-2.5 text-xs md:text-sm leading-relaxed text-[var(--lead)]">
+                          <p className="px-4 py-4 text-xs md:text-sm leading-relaxed text-[var(--lead)]">
                             {item.text}
                           </p>
                         </GlowCard>
@@ -1028,7 +1204,7 @@ export default function PortfolioPage() {
           {/* 6. CONTACTS SECTION */}
           <section
             id="contacts"
-            className="py-16 md:py-24 flex flex-col justify-center scroll-mt-20"
+            className="min-h-[88vh] py-20 md:py-28 flex flex-col justify-center scroll-mt-20"
           >
             <div className="flex items-center gap-4 mb-14 md:mb-16">
               <h2 className="text-2xl md:text-[32px] font-medium text-[var(--ink)]">
@@ -1089,7 +1265,7 @@ export default function PortfolioPage() {
             darkMode ? "bg-black/45" : "bg-white/55"
           }`}
         >
-          <div className="max-w-[1040px] mx-auto px-6 text-center space-y-1.5">
+          <div className="max-w-[1260px] mx-auto px-6 text-center space-y-1.5">
             <h3 className="text-sm md:text-base font-semibold text-[var(--ink)] tracking-wide">
               That&apos;s a wrap.
             </h3>
